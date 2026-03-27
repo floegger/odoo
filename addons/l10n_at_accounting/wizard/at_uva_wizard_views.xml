@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_at_uva_wizard_form" model="ir.ui.view">
+        <field name="name">at.uva.wizard.form</field>
+        <field name="model">at.uva.wizard</field>
+        <field name="arch" type="xml">
+            <form string="UVA – Umsatzsteuervoranmeldung">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Umsatzsteuervoranmeldung (UVA)</h1>
+                        <p class="text-muted">
+                            Erstellt eine UVA-Periode gemäß UStG § 21 Abs. 1.
+                            Nach Einreichung werden die Buchungen der Periode gesperrt (BAO § 132).
+                        </p>
+                    </div>
+                    <group>
+                        <group string="Unternehmen und Zeitraum">
+                            <field name="company_id"/>
+                            <field name="journal_id"/>
+                            <field name="period_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group string="Berechnete Beträge">
+                            <field name="total_taxable_base"
+                                   string="Bemessungsgrundlage gesamt"/>
+                            <field name="total_vat_collected"
+                                   string="Umsatzsteuer gesamt"/>
+                            <field name="total_input_vat"
+                                   string="Vorsteuer gesamt"/>
+                            <field name="vat_payable"
+                                   string="Zahllast / Überschuss"
+                                   widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Hinweise / Notizen">
+                        <field name="notes" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_uva"
+                            type="object"
+                            string="UVA einreichen und Periode sperren"
+                            class="btn-primary"/>
+                    <button string="Abbrechen" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- UVA Period form view -->
+    <record id="view_at_uva_period_form" model="ir.ui.view">
+        <field name="name">at.uva.period.form</field>
+        <field name="model">at.uva.period</field>
+        <field name="arch" type="xml">
+            <form string="UVA Period">
+                <header>
+                    <button name="action_submit"
+                            type="object"
+                            string="Submit"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_amend"
+                            type="object"
+                            string="Mark as Amended"
+                            class="btn-warning"
+                            attrs="{'invisible': [('state', '!=', 'submitted')]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,amended"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="journal_id"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="submission_date"/>
+                        </group>
+                        <group>
+                            <field name="total_taxable_base"/>
+                            <field name="total_vat"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- UVA Period list view -->
+    <record id="view_at_uva_period_tree" model="ir.ui.view">
+        <field name="name">at.uva.period.tree</field>
+        <field name="model">at.uva.period</field>
+        <field name="arch" type="xml">
+            <list string="UVA Periods" decoration-success="state == 'submitted'"
+                  decoration-warning="state == 'amended'"
+                  decoration-muted="state == 'draft'">
+                <field name="company_id" optional="hide"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="submission_date"/>
+                <field name="total_taxable_base" sum="Total Base"/>
+                <field name="total_vat" sum="Total VAT"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'submitted'"
+                       decoration-warning="state == 'amended'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+</odoo>

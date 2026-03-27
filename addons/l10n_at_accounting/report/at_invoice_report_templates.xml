@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Austrian invoice report extension.
+        Adds mandatory fields to the invoice PDF per UStG § 11 and UGB § 14.
+    -->
+    <template id="report_invoice_at_legal_notice"
+              inherit_id="account.report_invoice_document">
+        <!-- Inject legal notice and Leistungszeitraum below the invoice lines -->
+        <xpath expr="//div[@name='informations']" position="after">
+            <div t-if="o.company_id.account_fiscal_country_id.code == 'AT'"
+                 class="at_legal_block" style="margin-top:12px; font-size:9pt;">
+
+                <!-- Leistungszeitraum -->
+                <t t-if="o.at_leistungszeitraum_start or o.at_leistungszeitraum_end">
+                    <p>
+                        <strong>Leistungszeitraum:</strong>
+                        <t t-if="o.at_leistungszeitraum_start">
+                            <t t-esc="o.at_leistungszeitraum_start.strftime('%d.%m.%Y')"/>
+                        </t>
+                        <t t-if="o.at_leistungszeitraum_start and o.at_leistungszeitraum_end">
+                            &#160;–&#160;
+                        </t>
+                        <t t-if="o.at_leistungszeitraum_end">
+                            <t t-esc="o.at_leistungszeitraum_end.strftime('%d.%m.%Y')"/>
+                        </t>
+                    </p>
+                </t>
+
+                <!-- Skonto notice -->
+                <t t-if="o.at_skonto_percent and o.at_skonto_percent > 0">
+                    <p>
+                        <strong>Skonto:</strong>
+                        Bei Zahlung innerhalb von
+                        <t t-esc="o.at_skonto_days"/> Tagen gewähren wir
+                        <t t-esc="'%.2f' % o.at_skonto_percent"/>% Skonto.
+                        Im Falle der Inanspruchnahme des Skontos wird die Umsatzsteuer
+                        gem. § 16 Abs. 1 UStG berichtigt.
+                    </p>
+                </t>
+
+                <!-- Legal notice text (Rechnungshinweis) -->
+                <t t-if="o.at_legal_notice">
+                    <p t-esc="o.at_legal_notice" style="white-space:pre-wrap;"/>
+                </t>
+
+                <!-- Firmenbuchnummer (UGB § 14) -->
+                <t t-if="o.company_id.at_fnr">
+                    <p>
+                        <strong>Firmenbuchnummer:</strong>
+                        FN <t t-esc="o.company_id.at_fnr"/>
+                        <t t-if="o.company_id.at_firmenbuchgericht">
+                            <t t-esc="o.company_id.at_firmenbuchgericht"/>
+                        </t>
+                    </p>
+                </t>
+
+                <!-- DVR number -->
+                <t t-if="o.company_id.at_dvr_number">
+                    <p>
+                        <strong>DVR:</strong>
+                        <t t-esc="o.company_id.at_dvr_number"/>
+                    </p>
+                </t>
+
+                <!-- UID number of issuer -->
+                <t t-if="o.company_id.vat and not o.company_id.at_kleinunternehmer">
+                    <p>
+                        <strong>UID:</strong>
+                        <t t-esc="o.company_id.vat"/>
+                    </p>
+                </t>
+
+                <!-- Linked timesheets summary -->
+                <t t-if="o.at_timesheet_ids">
+                    <p>
+                        <strong>Verrechnete Leistungen:</strong>
+                        <t t-esc="'%.2f' % o.at_timesheet_hours"/> Stunden
+                        (Zeiterfassung)
+                    </p>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

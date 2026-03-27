@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_at_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.at.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='account_configuration']" position="inside">
+                <h2>Österreich – Buchhaltungseinstellungen</h2>
+                <div class="row mt16 o_settings_container" id="at_accounting_settings">
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="at_kleinunternehmer"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="at_kleinunternehmer" string="Kleinunternehmer"/>
+                            <div class="text-muted">
+                                Aktivieren wenn das Unternehmen die Kleinunternehmerregelung
+                                gem. § 6 Abs. 1 Z 27 UStG in Anspruch nimmt.
+                            </div>
+                            <div class="content-group"
+                                 attrs="{'invisible': [('at_kleinunternehmer', '=', False)]}">
+                                <div class="mt8">
+                                    <field name="at_kleinunternehmer_revenue_limit"
+                                           class="o_light_label"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="at_uva_lock_posted"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="at_uva_lock_posted"
+                                   string="Buchungsperiode nach UVA sperren"/>
+                            <div class="text-muted">
+                                Buchungen in eingereichten UVA-Perioden werden gesperrt
+                                (BAO § 132).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="at_skonto_tax_correction"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="at_skonto_tax_correction"
+                                   string="Automatische Skonto-Steuerkorrektur (UStG § 16)"/>
+                            <div class="text-muted">
+                                Bei Inanspruchnahme von Skonto wird automatisch
+                                eine Steuerkorrektur gem. § 16 Abs. 1 UStG erstellt.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <label string="Firmenbuch" class="o_form_label"/>
+                            <div class="text-muted">
+                                Firmenbuchnummer und Gericht für Rechnungsaufdruck (UGB § 14).
+                            </div>
+                            <div class="content-group mt8">
+                                <div class="row">
+                                    <label for="at_fnr" class="col-4 o_light_label"/>
+                                    <field name="at_fnr" class="col-8"/>
+                                </div>
+                                <div class="row">
+                                    <label for="at_firmenbuchgericht"
+                                           class="col-4 o_light_label"/>
+                                    <field name="at_firmenbuchgericht" class="col-8"/>
+                                </div>
+                                <div class="row">
+                                    <label for="at_dvr_number" class="col-4 o_light_label"/>
+                                    <field name="at_dvr_number" class="col-8"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <label string="Reverse Charge Konten" class="o_form_label"/>
+                            <div class="text-muted">
+                                Konten für den automatischen Steuerschuldwechsel-Buchungssatz.
+                            </div>
+                            <div class="content-group mt8">
+                                <div class="row">
+                                    <label for="at_reverse_charge_account_id"
+                                           class="col-4 o_light_label"/>
+                                    <field name="at_reverse_charge_account_id" class="col-8"/>
+                                </div>
+                                <div class="row">
+                                    <label for="at_reverse_charge_receivable_account_id"
+                                           class="col-4 o_light_label"/>
+                                    <field name="at_reverse_charge_receivable_account_id"
+                                           class="col-8"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

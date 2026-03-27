@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_at_timesheet_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">at.timesheet.invoice.wizard.form</field>
+        <field name="model">at.timesheet.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Zeiterfassungen verrechnen (AT)">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Rechnungserstellung aus Zeiterfassungen</h1>
+                        <p class="text-muted">
+                            Erstellt konforme Rechnungen gem. UStG § 11 aus den
+                            gewählten Zeiterfassungseinträgen (Leistungszeitraum automatisch).
+                        </p>
+                    </div>
+                    <group>
+                        <group string="Zeitraum und Unternehmen">
+                            <field name="company_id"/>
+                            <field name="journal_id"/>
+                            <field name="date_from"
+                                   string="Leistungszeitraum von"/>
+                            <field name="date_to"
+                                   string="Leistungszeitraum bis"/>
+                            <field name="invoice_date"
+                                   string="Rechnungsdatum"/>
+                        </group>
+                        <group string="Filter und Optionen">
+                            <field name="partner_ids" widget="many2many_tags"/>
+                            <field name="only_unbilled"/>
+                            <field name="include_description"/>
+                        </group>
+                    </group>
+                    <group string="Skonto (§ 16 UStG)">
+                        <group>
+                            <field name="skonto_percent"/>
+                            <field name="skonto_days"/>
+                        </group>
+                        <group>
+                            <field name="total_hours" readonly="1"/>
+                            <field name="total_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Vorschau der Zeiterfassungseinträge"/>
+                    <field name="preview_line_ids" nolabel="1">
+                        <list>
+                            <field name="partner_id" string="Kunde"/>
+                            <field name="project_id"/>
+                            <field name="task_id"/>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="hours" sum="Stunden gesamt"/>
+                            <field name="rate" string="Satz (€/h)"/>
+                            <field name="amount" sum="Betrag gesamt"/>
+                            <field name="description" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_create_invoices"
+                            type="object"
+                            string="Rechnungen erstellen"
+                            class="btn-primary"/>
+                    <button string="Abbrechen" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

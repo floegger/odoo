@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend journal form with Austrian UVA fields -->
+    <record id="view_account_journal_form_at_inherit" model="ir.ui.view">
+        <field name="name">account.journal.form.at.inherit</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='advanced_settings']" position="after">
+                <page name="at_uva" string="UVA (AT)">
+                    <group>
+                        <group string="UVA Einstellungen">
+                            <field name="at_uva_submission_day"/>
+                        </group>
+                        <group string="Aktionen">
+                            <button name="action_open_at_uva_wizard"
+                                    type="object"
+                                    string="UVA erstellen / einreichen"
+                                    class="btn-primary"/>
+                        </group>
+                    </group>
+                    <separator string="UVA Perioden"/>
+                    <field name="at_uva_period_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="submission_date"/>
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-success="state == 'submitted'"
+                                   decoration-warning="state == 'amended'"
+                                   decoration-muted="state == 'draft'"/>
+                            <field name="total_taxable_base"/>
+                            <field name="total_vat"/>
+                            <field name="notes"/>
+                            <button name="action_submit"
+                                    type="object"
+                                    string="Submit"
+                                    class="btn-primary btn-sm"
+                                    attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                            <button name="action_amend"
+                                    type="object"
+                                    string="Amend"
+                                    class="btn-warning btn-sm"
+                                    attrs="{'invisible': [('state', '!=', 'submitted')]}"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

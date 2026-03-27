@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_at_uva_period_user,at.uva.period user,model_at_uva_period,account.group_account_user,1,0,0,0
+access_at_uva_period_manager,at.uva.period manager,model_at_uva_period,account.group_account_manager,1,1,1,1
+access_at_uva_wizard,at.uva.wizard,model_at_uva_wizard,account.group_account_user,1,1,1,1
+access_at_uva_wizard_line,at.uva.wizard.line,model_at_uva_wizard_line,account.group_account_user,1,1,1,1
+access_at_zm_wizard,at.zm.wizard,model_at_zm_wizard,account.group_account_user,1,1,1,1
+access_at_zm_wizard_line,at.zm.wizard.line,model_at_zm_wizard_line,account.group_account_user,1,1,1,1
+access_at_zm_wizard_warning,at.zm.wizard.warning,model_at_zm_wizard_warning,account.group_account_user,1,1,1,1
+access_at_timesheet_invoice_wizard,at.timesheet.invoice.wizard,model_at_timesheet_invoice_wizard,account.group_account_user,1,1,1,1
+access_at_timesheet_invoice_wizard_line,at.timesheet.invoice.wizard.line,model_at_timesheet_invoice_wizard_line,account.group_account_user,1,1,1,1

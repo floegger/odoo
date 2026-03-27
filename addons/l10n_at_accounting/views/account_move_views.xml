@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend the customer invoice form to show Austrian fields -->
+    <record id="view_move_form_at_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.at.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Austrian classification badge next to the invoice type -->
+            <xpath expr="//field[@name='move_type']" position="after">
+                <field name="at_invoice_type"
+                       widget="badge"
+                       decoration-info="at_invoice_type == 'standard'"
+                       decoration-warning="at_invoice_type in ['reverse_charge', 'ig_lieferung', 'ig_erwerb']"
+                       decoration-success="at_invoice_type == 'kleinunternehmer'"
+                       decoration-muted="at_invoice_type == 'export'"
+                       optional="show"/>
+            </xpath>
+
+            <!-- Reverse charge warning banner -->
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="alert alert-warning o_form_warning"
+                     role="alert"
+                     attrs="{'invisible': [('at_reverse_charge', '=', False)]}">
+                    <i class="fa fa-exclamation-triangle mr-1"/>
+                    <strong>Steuerschuldwechsel (Reverse Charge)</strong> –
+                    Die Steuerschuld geht gem. § 19 Abs. 1 UStG auf den Leistungsempfänger über.
+                </div>
+                <div class="alert alert-info o_form_warning"
+                     role="alert"
+                     attrs="{'invisible': [('at_invoice_type', '!=', 'kleinunternehmer')]}">
+                    <i class="fa fa-info-circle mr-1"/>
+                    <strong>Kleinunternehmer</strong> –
+                    Keine Umsatzsteuer gem. § 6 Abs. 1 Z 27 UStG.
+                </div>
+            </xpath>
+
+            <!-- Austrian fields tab -->
+            <xpath expr="//page[@name='other_info']" position="before">
+                <page name="at_fields" string="Österreich / AT">
+                    <group>
+                        <group string="Rechnungsangaben (UStG § 11)">
+                            <field name="at_leistungszeitraum_start"/>
+                            <field name="at_leistungszeitraum_end"/>
+                            <field name="at_uid_partner" readonly="1"/>
+                            <field name="at_zm_relevant" readonly="1"/>
+                        </group>
+                        <group string="Skonto (§ 16 UStG)">
+                            <field name="at_skonto_percent"/>
+                            <field name="at_skonto_days"/>
+                        </group>
+                    </group>
+                    <group string="Rechnungshinweis (Legal Notice)">
+                        <field name="at_legal_notice" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Verknüpfte Zeiterfassungen">
+                        <field name="at_timesheet_ids" nolabel="1" colspan="2">
+                            <list>
+                                <field name="date"/>
+                                <field name="employee_id"/>
+                                <field name="project_id"/>
+                                <field name="task_id"/>
+                                <field name="name"/>
+                                <field name="unit_amount" string="Hours"/>
+                                <field name="at_billing_rate" string="Rate (EUR/h)"/>
+                            </list>
+                        </field>
+                        <field name="at_timesheet_hours" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- List view extension to show AT classification -->
+    <record id="view_move_list_at_inherit" model="ir.ui.view">
+        <field name="name">account.move.list.at.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="at_invoice_type"
+                       optional="show"
+                       widget="badge"
+                       decoration-warning="at_invoice_type in ['reverse_charge', 'ig_lieferung']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

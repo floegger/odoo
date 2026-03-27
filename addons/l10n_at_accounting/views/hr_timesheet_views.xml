@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend timesheet list view with Austrian billing fields -->
+    <record id="hr_timesheet_line_form_at_inherit" model="ir.ui.view">
+        <field name="name">hr_timesheet.line.form.at.inherit</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="at_billable"/>
+                <field name="at_billing_rate"
+                       attrs="{'invisible': [('at_billable', '=', False)]}"/>
+                <field name="at_invoiced" readonly="1"/>
+                <field name="at_invoice_id" readonly="1"
+                       attrs="{'invisible': [('at_invoiced', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend timesheet list/tree view -->
+    <record id="hr_timesheet_line_tree_at_inherit" model="ir.ui.view">
+        <field name="name">hr_timesheet.line.tree.at.inherit</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="at_billable" optional="show"/>
+                <field name="at_billing_rate" optional="show" string="Rate (€/h)"/>
+                <field name="at_invoiced" optional="show" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action to create invoices from selected timesheets -->
+    <record id="action_at_create_invoice_from_timesheet" model="ir.actions.server">
+        <field name="name">Invoice Selected Timesheets (AT)</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="binding_model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_create_at_invoice()</field>
+    </record>
+
+    <!-- Timesheet invoice wizard action button in timesheet menus -->
+    <record id="action_at_timesheet_invoice_wizard_menu" model="ir.actions.act_window">
+        <field name="name">Invoice Timesheets (AT)</field>
+        <field name="res_model">at.timesheet.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_at_timesheet_invoice_ts"
+        name="Invoice Timesheets (AT)"
+        parent="hr_timesheet.menu_timesheets_main"
+        action="action_at_timesheet_invoice_wizard_menu"
+        sequence="50"/>
+</odoo>

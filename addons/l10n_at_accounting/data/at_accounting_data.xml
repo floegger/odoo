@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Austrian accounting sequences and reference data -->
+
+    <!-- UVA submission sequence -->
+    <record id="seq_at_uva" model="ir.sequence">
+        <field name="name">AT UVA Submission</field>
+        <field name="code">at.uva.submission</field>
+        <field name="prefix">UVA/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- ZM submission sequence -->
+    <record id="seq_at_zm" model="ir.sequence">
+        <field name="name">AT ZM Submission</field>
+        <field name="code">at.zm.submission</field>
+        <field name="prefix">ZM/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Server action: Open UVA Wizard from accounting menu -->
+    <record id="action_at_uva_wizard" model="ir.actions.act_window">
+        <field name="name">UVA &#8211; Umsatzsteuervoranmeldung</field>
+        <field name="res_model">at.uva.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Server action: Open ZM Wizard from accounting menu -->
+    <record id="action_at_zm_wizard" model="ir.actions.act_window">
+        <field name="name">ZM &#8211; Zusammenfassende Meldung</field>
+        <field name="res_model">at.zm.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Server action: Open Timesheet Invoice Wizard -->
+    <record id="action_at_timesheet_invoice_wizard" model="ir.actions.act_window">
+        <field name="name">Invoice Timesheets (AT)</field>
+        <field name="res_model">at.timesheet.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- UVA Period list action -->
+    <record id="action_at_uva_period" model="ir.actions.act_window">
+        <field name="name">UVA Periods</field>
+        <field name="res_model">at.uva.period</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_company_id': True}</field>
+    </record>
+
+    <!-- Menu items under Accounting > AT Reporting -->
+    <menuitem
+        id="menu_at_reporting"
+        name="AT Reporting"
+        parent="account.menu_finance_reports"
+        sequence="100"/>
+
+    <menuitem
+        id="menu_at_uva"
+        name="UVA (Umsatzsteuervoranmeldung)"
+        parent="menu_at_reporting"
+        action="action_at_uva_wizard"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_at_zm"
+        name="ZM (Zusammenfassende Meldung)"
+        parent="menu_at_reporting"
+        action="action_at_zm_wizard"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_at_uva_periods"
+        name="UVA Periods"
+        parent="menu_at_reporting"
+        action="action_at_uva_period"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_at_timesheet_invoice"
+        name="Invoice Timesheets (AT)"
+        parent="account.menu_finance_entries"
+        action="action_at_timesheet_invoice_wizard"
+        sequence="100"/>
+</odoo>
